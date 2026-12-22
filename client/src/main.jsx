@@ -5,7 +5,8 @@ import './style.css';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 function App() {
   const [tasks, setTasks] = useState([]); const [title, setTitle] = useState(''); const [subject, setSubject] = useState(''); const [filter, setFilter] = useState('all');
-  const load = () => fetch(`${API}/tasks`).then(r => r.json()).then(setTasks).catch(() => setTasks([]));
+  const demoTasks = [{ _id: 'demo-1', title: 'Revise JavaScript fundamentals', subject: 'Web Development', done: true }, { _id: 'demo-2', title: 'Build Express API routes', subject: 'FSD Training', done: false }];
+  const load = () => fetch(`${API}/tasks`).then(r => r.json()).then(setTasks).catch(() => setTasks(demoTasks));
   useEffect(load, []);
   const add = async e => { e.preventDefault(); if (!title.trim()) return; const r = await fetch(`${API}/tasks`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ title, subject }) }); const task = await r.json(); setTasks([task, ...tasks]); setTitle(''); setSubject(''); };
   const toggle = async t => { const r = await fetch(`${API}/tasks/${t._id}`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({done:!t.done})}); const updated = await r.json(); setTasks(tasks.map(x => x._id === t._id ? updated : x)); };
