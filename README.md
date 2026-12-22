@@ -23,7 +23,7 @@ Open `http://localhost:5173`.
 
 ## Live deployment
 
-Live link: **To be added after deployment**
+Live link: https://sem3project-rust.vercel.app
 
 For deployment, host the frontend on Vercel and the Express API on Render/Railway, then set `VITE_API_URL` in the frontend environment. Add the final URL above before submitting for evaluation.
 
