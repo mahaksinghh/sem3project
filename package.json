@@ -2,7 +2,7 @@
   "name": "studytrack-mern",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"dev":"concurrently \"npm run server\" \"npm run client\"","server":"node server/index.js","client":"vite client","build":"vite build client","start":"node server/index.js"},
+  "scripts": {"dev":"concurrently \"npm run server\" \"npm run client\"","server":"node server/index.js","client":"vite client","build":"vite build client","start":"node server/index.js","test:api":"node server/test-api.js"},
   "dependencies": {"cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","mongoose":"^8.9.5","react":"^18.3.1","react-dom":"^18.3.1","vite":"^6.0.7"},
   "devDependencies": {"concurrently":"^9.1.2"}
 }
