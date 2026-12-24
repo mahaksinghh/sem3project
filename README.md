@@ -37,3 +37,7 @@ server/index.js  Express API and Mongoose model
 ## API routes
 
 `GET /api/health`, `GET /api/tasks`, `POST /api/tasks`, `PATCH /api/tasks/:id`, `DELETE /api/tasks/:id`
+
+## Learning outcomes
+
+This project demonstrates component-based React UI, REST API design, Express middleware, Mongoose schemas, client-side persistence, responsive CSS, and production deployment.
