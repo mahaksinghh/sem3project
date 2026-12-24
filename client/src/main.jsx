@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import { loadTasks, saveTasks } from './services/taskStore';
 
 const STORAGE_KEY = 'studytrack-tasks-v2';
 const starter = [
@@ -11,8 +12,8 @@ const starter = [
 
 function App() {
   const [tasks, setTasks] = useState([]); const [title, setTitle] = useState(''); const [subject, setSubject] = useState(''); const [filter, setFilter] = useState('all'); const [search, setSearch] = useState(''); const [notice, setNotice] = useState('');
-  useEffect(() => { const saved = localStorage.getItem(STORAGE_KEY); const initial = saved ? JSON.parse(saved) : starter; setTasks(initial); if (!saved) localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); }, []);
-  useEffect(() => { if (tasks.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }, [tasks]);
+  useEffect(() => { loadTasks(starter).then(setTasks); }, []);
+  useEffect(() => { if (tasks.length) saveTasks(tasks); }, [tasks]);
   const completed = tasks.filter(t => t.done).length; const progress = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
   const shown = useMemo(() => tasks.filter(t => { const okFilter = filter === 'all' || (filter === 'done' ? t.done : !t.done); const q = search.toLowerCase(); return okFilter && (!q || `${t.title} ${t.subject}`.toLowerCase().includes(q)); }), [tasks, filter, search]);
   const add = e => { e.preventDefault(); if (!title.trim()) return setNotice('Please enter a task first.'); const task = { _id: crypto.randomUUID(), title: title.trim(), subject: subject.trim() || 'General', done: false }; setTasks(current => [task, ...current]); setTitle(''); setSubject(''); setNotice('Task added ✓'); };
