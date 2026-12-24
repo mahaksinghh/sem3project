@@ -14,3 +14,9 @@ export async function loadTasks(fallback) {
 export function saveTasks(tasks) {
   localStorage.setItem(KEY, JSON.stringify(tasks));
 }
+
+export async function syncTask(path, method, body) {
+  const response = await fetch(`${API}${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!response.ok) throw new Error('API request failed');
+  return response.status === 204 ? null : response.json();
+}
